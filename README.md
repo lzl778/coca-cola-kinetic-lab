@@ -1,6 +1,7 @@
 # COCA-COLA // 2.8°C KINETIC LAB
 
 > **Unofficial 3D Interactive WebGL & ASMR Concept Showcase**  
+> **Live Experience:** [https://coca-cola-kinetic-lab.web.app](https://coca-cola-kinetic-lab.web.app)  
 > Designed & Engineered by **Lee** ([@lzl778](https://github.com/lzl778))
 
 An avant-garde, zero-backend 3D Scrollytelling and interactive product showcase built with **Three.js (WebGL)** and the **Web Audio API**.
