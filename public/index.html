@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCA-COLA // 2.8°C KINETIC LAB — Interactive 3D Concept by Lee</title>
+  <meta
+    name="description"
+    content="An interactive WebGL 3D & ASMR Scrollytelling concept experience exploring ice-cold sleek aluminum craftsmanship. Designed & engineered by Lee."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="locked-prologue" data-flavor="classic">
+  <!-- Dynamic Atmospheric Backlight & Subtle Film Grain -->
+  <div id="ambient-aura" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Fixed Fullscreen Three.js WebGL Stage -->
+  <canvas id="webgl-stage" aria-label="Interactive 3D Coca-Cola Sleek Can"></canvas>
+
+  <!-- Persistent Editorial Top Navigation HUD -->
+  <header class="top-hud">
+    <div class="brand-lockup">
+      <span class="pulse-dot"></span>
+      <span class="brand-code">KINETIC LAB // 2.8°C</span>
+      <span class="brand-divider">/</span>
+      <span class="brand-credit-mini">CONCEPT BY LEE</span>
+    </div>
+
+    <nav class="act-nav" aria-label="Experience Chapters">
+      <button class="act-pill is-active" data-jump="hero" type="button">00 PROLOGUE</button>
+      <button class="act-pill" data-jump="act-micro" type="button">01 MICRO-CHILL</button>
+      <button class="act-pill" data-jump="act-sandbox" type="button">02 SANDBOX</button>
+    </nav>
+
+    <div class="hud-right">
+      <button id="audio-toggle" class="audio-btn" type="button" aria-label="Toggle ASMR Sound">
+        <span class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span id="audio-label">ASMR ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PROLOGUE OVERLAY: Interactive Macro Pull-Tab Unlock -->
+  <section id="prologue-overlay" class="prologue-overlay" aria-label="Prologue: Break The Ice">
+    <div class="prologue-inner">
+      <div class="prologue-meta">
+        <span>SEALED AT 3.8 BAR CO₂</span>
+        <span>•</span>
+        <span>SURFACE TEMP 2.8°C</span>
+      </div>
+
+      <h1 class="prologue-title">
+        BREAK<br /><span>THE ICE</span>
+      </h1>
+
+      <p class="prologue-sub">
+        Click or pull down the frosted aluminum ring to crack the seal, release pressurized carbonation &amp; unlock full 3D ASMR sound.
+      </p>
+
+      <div class="pull-widget">
+        <button id="pull-tab-trigger" class="pull-ring-btn" type="button" aria-label="Crack Open Pull Tab">
+          <span class="pull-ring-outer">
+            <span class="pull-ring-inner">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 4v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </span>
+          <span class="pull-ring-text">
+            <strong>PULL OR CLICK TO CRACK</strong>
+            <small id="pull-hint-label">UNLOCKS WEB AUDIO ASMR</small>
+          </span>
+        </button>
+
+        <button id="enter-muted-btn" class="quiet-enter-btn" type="button">
+          OR ENTER SILENTLY WITHOUT SOUND →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCROLLYTELLING CONTENT -->
+  <main id="story-container" class="story-container">
+    <!-- UNLOCKED HERO BEAT -->
+    <section id="hero" class="story-section hero-section" data-act="0">
+      <div class="section-grid">
+        <div class="editorial-col reveal-card is-visible">
+          <p class="eyebrow">PROLOGUE // EFFERVESCENCE UNLEASHED</p>
+          <h2 class="display-xl">
+            ICE COLD<br />
+            <span class="accent-stroke">EUPHORIA</span>
+          </h2>
+          <p class="lead-copy">
+            Engineered in real-time WebGL. Experience the crisp metallic sheen, refractive micro-condensation, and pressurized acoustics of the iconic sleek 330&nbsp;ml vessel.
+          </p>
+          <div class="telemetry-strip">
+            <div>
+              <span class="t-label">VESSEL</span>
+              <strong class="t-val">330 ML SLEEK</strong>
+            </div>
+            <div>
+              <span class="t-label">CORE TEMP</span>
+              <strong class="t-val" id="hero-temp">2.8°C</strong>
+            </div>
+            <div>
+              <span class="t-label">PRESSURE</span>
+              <strong class="t-val" id="hero-pressure">3.8 BAR</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL FOR MICRO-CHILL</span>
+        <div class="scroll-line"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ACT I (PART A): MICRO-CHILL CONDENSATION MACRO -->
+    <section id="act-micro" class="story-section micro-section-a" data-act="1">
+      <div class="section-grid align-left">
+        <article class="glass-panel reveal-card">
+          <div class="panel-tag">ACT I // 01 — THERMODYNAMICS</div>
+          <h3 class="display-lg">270 LIVE<br />FROST BEADS</h3>
+          <p class="body-copy">
+            When ambient air meets aluminum chilled to <strong>2.8°C</strong>, moisture condenses into high-index refractive droplets (<code>IOR 1.333</code>). Watch gravity draw live 3D beads down the curved crimson lacquer.
+          </p>
+          <ul class="spec-list">
+            <li><span>DROPLET OPTICS</span><strong>PHYSICAL TRANSMISSION</strong></li>
+            <li><span>CLEARCOAT FINISH</span><strong>ANISOTROPIC LACQUER</strong></li>
+            <li><span>MICRO-MIST MAP</span><strong>2048×1024 PROCEDURAL PBR</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT I (PART B): CARBONATION & RIBBONSWEEP -->
+    <section class="story-section micro-section-b" data-act="1">
+      <div class="section-grid align-right">
+        <article class="glass-panel reveal-card">
+          <div class="panel-tag">ACT I // 02 — CARBONATION PHYSICS</div>
+          <h3 class="display-lg">3.8 VOLUMES<br />OF PURE BITE</h3>
+          <p class="body-copy">
+            Hundreds of ascending micro-bubbles and cold vapor wisps vent continuously from the scored aluminum aperture, paired with synthesized stereo fizz acoustics that react to your scroll velocity.
+          </p>
+          <div class="mini-meter">
+            <div class="meter-row">
+              <span>EFFERVESCENCE DENSITY</span>
+              <span>98.4%</span>
+            </div>
+            <div class="meter-bar"><i style="width: 94%"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT II: FREE 360° TRINITY SANDBOX -->
+    <section id="act-sandbox" class="story-section sandbox-section" data-act="2">
+      <div class="sandbox-top-header reveal-card">
+        <p class="eyebrow">ACT II // INTERACTIVE SANDBOX</p>
+        <h2 class="display-md">THE CLASSIC TRINITY</h2>
+        <p class="sandbox-instruction">
+          <span class="drag-badge">360° FREE DRAG</span>
+          Grab &amp; spin the can anywhere on stage — switch iconic editions or shake to trigger carbonation bursts.
+        </p>
+      </div>
+
+      <!-- Central 3D Drag Zone -->
+      <div id="sandbox-drag-zone" class="sandbox-drag-zone" aria-label="Drag horizontally or vertically to rotate the 3D can">
+        <div class="cursor-hint" id="drag-cursor-hint">⇄ DRAG TO ROTATE 360°</div>
+      </div>
+
+      <!-- Bottom Floating Trinity Console -->
+      <div class="sandbox-console reveal-card">
+        <div class="flavor-Readout">
+          <div class="readout-main">
+            <span class="flavor-index" id="flavor-index">01</span>
+            <div>
+              <h3 id="flavor-title">ORIGINAL TASTE</h3>
+              <p id="flavor-tagline">CRISP CARAMEL EUPHORIA AT 2.8°C</p>
+            </div>
+          </div>
+          <div class="readout-stats">
+            <span id="stat-temp">2.8°C</span>
+            <span id="stat-bar">3.8 BAR</span>
+            <span id="stat-kcal">139 KCAL</span>
+          </div>
+        </div>
+
+        <div class="console-controls">
+          <div class="flavor-switcher" role="tablist" aria-label="Select Can Edition">
+            <button
+              class="flavor-btn is-active"
+              data-flavor-btn="classic"
+              role="tab"
+              aria-selected="true"
+              type="button"
+            >
+              <span class="swatch swatch-classic"></span>
+              <span class="f-text">
+                <strong>ORIGINAL</strong>
+                <small>CLASSIC RED</small>
+              </span>
+            </button>
+
+            <button
+              class="flavor-btn"
+              data-flavor-btn="zero"
+              role="tab"
+              aria-selected="false"
+              type="button"
+            >
+              <span class="swatch swatch-zero"></span>
+              <span class="f-text">
+                <strong>ZERO SUGAR</strong>
+                <small>MATTE BLACK</small>
+              </span>
+            </button>
+
+            <button
+              class="flavor-btn"
+              data-flavor-btn="diet"
+              role="tab"
+              aria-selected="false"
+              type="button"
+            >
+              <span class="swatch swatch-diet"></span>
+              <span class="f-text">
+                <strong>DIET SILVER</strong>
+                <small>BRUSHED METAL</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="action-buttons">
+            <button id="btn-shake" class="action-btn primary-action" type="button">
+              <span>⚡ SHAKE &amp; FIZZ</span>
+            </button>
+            <button id="btn-reset" class="action-btn" type="button">
+              <span>↺ RESET POSE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SIGNATURE & UNOFFICIAL CONCEPT DISCLAIMER FOOTER -->
+    <footer class="portfolio-footer">
+      <div class="footer-inner">
+        <div class="creator-block">
+          <p class="footer-eyebrow">CREATIVE WEBGL &amp; INTERACTIVE ENGINEERING</p>
+          <h2 class="creator-name">DESIGNED &amp; BUILT BY <span>LEE</span></h2>
+          <div class="creator-links">
+            <a
+              href="https://github.com/lzl778"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="github-cta"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                />
+              </svg>
+              <span>GITHUB // @lzl778</span>
+            </a>
+            <button id="back-to-top" class="top-link-btn" type="button">BACK TO TOP ↑</button>
+          </div>
+        </div>
+
+        <div class="disclaimer-box" role="note" aria-label="Trademark and Concept Disclaimer">
+          <strong>UNOFFICIAL CONCEPT PROJECT — NON-COMMERCIAL PORTFOLIO SHOWCASE</strong>
+          <p>
+            This interactive 3D webpage is an independent creative coding &amp; WebGL technical study crafted by
+            <strong>Lee</strong> for portfolio demonstration only. It is <strong>not</strong> affiliated with,
+            endorsed, sponsored, or approved by The Coca-Cola Company. All referenced product names, logos, and
+            brand marks remain the property of their respective trademark owners.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
